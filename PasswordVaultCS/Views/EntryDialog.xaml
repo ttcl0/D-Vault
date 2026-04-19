@@ -1,0 +1,104 @@
+<Window x:Class="PasswordVault.Views.EntryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cv="clr-namespace:PasswordVault.Converters"
+        Title="Add Entry"
+        Width="460" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BrBackground}"
+        FontFamily="{StaticResource FUI}">
+
+    <Window.Resources>
+        <cv:StringNotEmptyToVisibilityConverter x:Key="StrVis"/>
+    </Window.Resources>
+
+    <StackPanel Margin="28 24 28 24">
+        <TextBlock x:Name="TbTitle" Text="Add Entry" FontSize="17" FontWeight="SemiBold"
+                   Foreground="{StaticResource BrText}" Margin="0 0 0 20"/>
+
+        <!-- Title -->
+        <TextBlock Text="Title" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <TextBox x:Name="TbEntryTitle" Style="{StaticResource DarkTextBox}" Margin="0 0 0 14"/>
+
+        <!-- Username -->
+        <TextBlock Text="Username / Email" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <TextBox x:Name="TbUsername" Style="{StaticResource DarkTextBox}" Margin="0 0 0 14"/>
+
+        <!-- Password row with generate button -->
+        <TextBlock Text="Password" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <Grid Margin="0 0 0 8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <PasswordBox x:Name="PbPassword"
+                         Grid.Column="0"
+                         Style="{StaticResource DarkPasswordBox}"/>
+            <Button Grid.Column="2"
+                    Content="Generate"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="Generate_Click"
+                    Padding="12 6" FontSize="12"/>
+        </Grid>
+
+        <!-- Length slider -->
+        <Border Background="{StaticResource BrCard}" CornerRadius="6"
+                Padding="12 10" Margin="0 0 0 14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Length"
+                           Foreground="{StaticResource BrMuted}"
+                           FontSize="11" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                <Slider Grid.Column="1"
+                        x:Name="SliderLength"
+                        Minimum="6" Maximum="64" Value="20"
+                        IsSnapToTickEnabled="True" TickFrequency="1"
+                        VerticalAlignment="Center"
+                        ValueChanged="SliderLength_ValueChanged"/>
+                <TextBlock Grid.Column="2"
+                           x:Name="TbLengthVal"
+                           Text="20"
+                           Foreground="{StaticResource BrText}"
+                           FontSize="12" FontWeight="SemiBold"
+                           VerticalAlignment="Center" Margin="10 0 0 0"
+                           MinWidth="22" TextAlignment="Right"/>
+            </Grid>
+        </Border>
+
+        <!-- URL -->
+        <TextBlock Text="URL  (optional)" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <TextBox x:Name="TbUrl" Style="{StaticResource DarkTextBox}" Margin="0 0 0 14"/>
+
+        <!-- Notes -->
+        <TextBlock Text="Notes  (optional)" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <TextBox x:Name="TbNotes" Style="{StaticResource DarkTextBoxMulti}" Margin="0 0 0 18"/>
+
+        <!-- Error -->
+        <Border Background="#331F3030" CornerRadius="6" Padding="12 8"
+                Margin="0 0 0 14"
+                Visibility="{Binding ElementName=TbError, Path=Text, Converter={StaticResource StrVis}}">
+            <TextBlock x:Name="TbError" Foreground="{StaticResource BrRed}"
+                       FontSize="12" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
+                    Click="Cancel_Click" Margin="0 0 8 0"/>
+            <Button x:Name="BtnSave" Content="Add Entry"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="Save_Click" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
